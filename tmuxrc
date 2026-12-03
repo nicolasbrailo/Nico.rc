@@ -92,3 +92,10 @@ set -g @continuum-boot 'on'
 # Machine-local config (not in this repo); ignored when absent.
 source-file -q ~/.config/tmux/meta.conf
 
+
+# Alt/Option+drag: tmux selection inside one pane, whatever runs in it (mm, vim,
+# bash), copied to the clipboard on release. Unlike Shift+drag (kitty's own
+# selection) it never crosses a split and pane output can't clear it.
+bind -n M-MouseDrag1Pane if -F '#{pane_in_mode}' { send -M } { copy-mode -M }
+bind -T copy-mode-vi M-MouseDrag1Pane select-pane \; send -X begin-selection
+bind -T copy-mode-vi M-MouseDragEnd1Pane send -X copy-selection-no-clear

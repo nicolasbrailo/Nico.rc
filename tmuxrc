@@ -89,3 +89,6 @@ run-shell "~/src/Nico.rc/tmux/tmux-resurrect/resurrect.tmux"
 run-shell "~/src/Nico.rc/tmux/tmux-continuum/continuum.tmux"
 set -g @continuum-boot 'on'
 
+# Machine-local config (not in this repo); ignored when absent.
+source-file -q ~/.config/tmux/meta.conf
+

@@ -26,7 +26,7 @@ set  -g window-style                 'bg=colour233'
 set  -g window-active-style          'bg=colour16'
 set  -g message-style                'fg=colour223 bg=colour90 bold'
 # color for activity monitor
-set-window-option -ga window-status-activity-style fg=colour110,bg=colour16
+set-window-option -g window-status-activity-style 'reverse,fg=colour110,bg=colour16'
 
 set -g status-left " "
 set -g status-right "#[bg=colour233,fg=colour$THIS_HOST_COLOR,dim] $HOSTNAME "

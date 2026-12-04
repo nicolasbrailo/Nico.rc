@@ -99,3 +99,8 @@ source-file -q ~/.config/tmux/meta.conf
 bind -n M-MouseDrag1Pane if -F '#{pane_in_mode}' { send -M } { copy-mode -M }
 bind -T copy-mode-vi M-MouseDrag1Pane select-pane \; send -X begin-selection
 bind -T copy-mode-vi M-MouseDragEnd1Pane send -X copy-selection-no-clear
+# Alt/Option+double-click copies a word, +triple-click a line, in any pane (mm too)
+bind -n M-DoubleClick1Pane select-pane -t = \; if -F '#{pane_in_mode}' { send -X select-word ; run -d 0.3 ; send -X copy-pipe-and-cancel } { copy-mode -H ; send -X select-word ; run -d 0.3 ; send -X copy-pipe-and-cancel }
+bind -n M-TripleClick1Pane select-pane -t = \; if -F '#{pane_in_mode}' { send -X select-line ; run -d 0.3 ; send -X copy-pipe-and-cancel } { copy-mode -H ; send -X select-line ; run -d 0.3 ; send -X copy-pipe-and-cancel }
+bind -T copy-mode-vi M-DoubleClick1Pane select-pane \; send -X select-word \; run -d 0.3 \; send -X copy-pipe-and-cancel
+bind -T copy-mode-vi M-TripleClick1Pane select-pane \; send -X select-line \; run -d 0.3 \; send -X copy-pipe-and-cancel

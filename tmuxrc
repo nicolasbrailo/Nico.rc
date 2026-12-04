@@ -104,3 +104,7 @@ bind -n M-DoubleClick1Pane select-pane -t = \; if -F '#{pane_in_mode}' { send -X
 bind -n M-TripleClick1Pane select-pane -t = \; if -F '#{pane_in_mode}' { send -X select-line ; run -d 0.3 ; send -X copy-pipe-and-cancel } { copy-mode -H ; send -X select-line ; run -d 0.3 ; send -X copy-pipe-and-cancel }
 bind -T copy-mode-vi M-DoubleClick1Pane select-pane \; send -X select-word \; run -d 0.3 \; send -X copy-pipe-and-cancel
 bind -T copy-mode-vi M-TripleClick1Pane select-pane \; send -X select-line \; run -d 0.3 \; send -X copy-pipe-and-cancel
+
+# Pass OSC 8 hyperlinks through to kitty, so links apps draw (e.g. mm's D12345 /
+# T12345 links) open with Shift+click like plain URLs.
+set -s terminal-features[9] 'xterm-kitty:hyperlinks'
